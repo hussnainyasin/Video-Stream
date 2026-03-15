@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoStream | Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    body {
+        background-color: #0f0f0f;
+        color: white;
+        font-family: 'Inter', sans-serif;
+    }
+    .video-card img {
+        transition: transform 0.3s;
+    }
+    .video-card:hover img {
+        transform: scale(1.05);
+    }
+    .sidebar-item {
+        transition: background 0.2s, border-radius 0.2s;
+    }
+    .sidebar-item:hover {
+        background-color: #272727;
+        border-radius: 10px;
+    }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full bg-[#0f0f0f] flex justify-between items-center px-4 py-2 z-50 border-b border-gray-800">
+    <div class="flex items-center gap-4">
+        <button id="menu-btn" class="p-2 hover:bg-gray-800 rounded-full lg:hidden">☰</button>
+        <h1 class="text-xl font-bold tracking-tighter text-red-600">PREMIUM VIDEO</h1>
+    </div>
+    
+    <div class="hidden md:flex items-center w-1/2">
+        <input type="text" placeholder="Search" class="w-full bg-[#121212] border border-gray-700 rounded-l-full py-2 px-4 focus:outline-none focus:border-blue-500">
+        <button class="bg-[#222222] border border-gray-700 border-l-0 rounded-r-full px-5 py-2 hover:bg-gray-700">🔍</button>
+    </div>
+
+    <div class="flex items-center gap-4">
+        <button class="bg-gray-800 p-2 rounded-full hover:bg-gray-700 transition">🔔</button>
+        <div class="w-8 h-8 bg-gradient-to-tr from-purple-500 to-blue-500 rounded-full"></div>
+    </div>
+</nav>
+
+<div class="flex pt-14">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-64 hidden lg:block h-screen fixed p-4 space-y-2 overflow-y-auto transition-transform bg-[#0f0f0f] lg:translate-x-0 -translate-x-full lg:relative">
+        <div class="sidebar-item p-3 cursor-pointer">🏠 Home</div>
+        <div class="sidebar-item p-3 cursor-pointer">🎞️ Shorts</div>
+        <div class="sidebar-item p-3 cursor-pointer">📺 Subscriptions</div>
+        <hr class="border-gray-800 my-4">
+        <div class="sidebar-item p-3 cursor-pointer">📚 Library</div>
+        <div class="sidebar-item p-3 cursor-pointer">🕒 History</div>
+        <div class="sidebar-item p-3 cursor-pointer">👍 Liked Videos</div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 p-6 w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="video-grid">
+            <!-- Video cards will be added here dynamically -->
+        </div>
+    </main>
+</div>
+
+<script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full');
+    });
+
+    // Video data
+    const videoData = [
+        { title: "Building a Tech Empire from Scratch", author: "Code Master", views: "1.2M", time: "2 days ago", thumb: "https://picsum.photos/seed/tech/400/225" },
+        { title: "Top 10 Must-Watch Anime of 2026", author: "Otaku Hub", views: "850K", time: "5 hours ago", thumb: "https://picsum.photos/seed/anime/400/225" },
+        { title: "The Secret Logic of Minimalist Design", author: "Design Theory", views: "400K", time: "1 week ago", thumb: "https://picsum.photos/seed/art/400/225" },
+        { title: "Space Exploration: Mars and Beyond", author: "Galactic News", views: "2.5M", time: "1 month ago", thumb: "https://picsum.photos/seed/space/400/225" },
+        { title: "AI Workflows for Content Creators", author: "AI Daily", views: "150K", time: "3 hours ago", thumb: "https://picsum.photos/seed/robot/400/225" },
+        { title: "Street Food in Tokyo: 4K Tour", author: "Traveler J", views: "900K", time: "6 days ago", thumb: "https://picsum.photos/seed/food/400/225" }
+    ];
+
+    // Render video cards
+    const grid = document.getElementById('video-grid');
+    videoData.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'video-card cursor-pointer';
+        card.innerHTML = `
+            <img src="${v.thumb}" class="rounded-xl w-full mb-3" alt="thumbnail">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 bg-gray-600 rounded-full flex-shrink-0"></div>
+                <div>
+                    <h3 class="font-semibold leading-tight mb-1">${v.title}</h3>
+                    <p class="text-gray-400 text-sm">${v.author}</p>
+                    <p class="text-gray-400 text-sm">${v.views} views • ${v.time}</p>
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+</script>
+</body>
+</html>
